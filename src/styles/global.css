@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* =============================================
+   DESIGN TOKENS — Tailwind v4 @theme
+   Genera utilidades: bg-primary, text-accent,
+   font-serif, font-script, etc.
+   ============================================= */
+@theme {
+  /* Paleta de colores */
+  --color-primary:   #F9C4D2;   /* rosa pastel claro — dominante */
+  --color-secondary: #FDEEF3;   /* rosa muy claro — fondos de sección */
+  --color-accent:    #E8A0B4;   /* rosa medio — hover, bordes */
+  --color-surface:   #FFF7F9;   /* fondo general de la página */
+  --color-ink:       #1A1A1A;   /* negro oscuro — textos principales */
+  --color-ink-soft:  #4A4A4A;   /* gris oscuro — textos secundarios */
+
+  /* Tipografía */
+  --font-sans:   'DM Sans', sans-serif;
+  --font-serif:  'Playfair Display', serif;
+  --font-script: 'Dancing Script', cursive;
+}
+
+@layer base {
+  :root {
+    /* Aliases para uso con var() en CSS */
+    --color-text:      var(--color-ink);
+    --color-text-soft: var(--color-ink-soft);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}

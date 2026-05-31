@@ -1,0 +1,158 @@
+---
+// SectionInfo.astro
+// Tres columnas en desktop: horarios, ubicación y cómo pedir
+// TODO: Reemplazar todos los datos placeholder con información real del negocio
+---
+
+<section id="info" class="py-16 md:py-24 bg-secondary">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <!-- Encabezado de sección -->
+    <div class="mb-12 md:mb-16 text-center">
+      <p class="font-script text-xl md:text-2xl text-accent mb-2">¿Cómo encontrarnos?</p>
+      <h2 class="font-serif text-3xl md:text-4xl font-bold text-ink mb-4">
+        Información
+      </h2>
+      <div class="mt-4 mx-auto w-16 h-0.5 bg-primary rounded-full"></div>
+    </div>
+
+    <!-- Tres columnas -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+
+      <!-- Columna 1: Horarios de atención -->
+      <div class="bg-white rounded-3xl p-7 md:p-8 shadow-sm flex flex-col">
+        <div
+          class="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center mb-5 shrink-0"
+          aria-hidden="true"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-6 h-6 text-ink"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-ink mb-5">Horarios de Atención</h3>
+        <!-- TODO: Actualizar con horarios reales del negocio -->
+        <table class="w-full text-sm" aria-label="Horarios de atención semanales">
+          <tbody class="divide-y divide-primary/30">
+            {[
+              { dias: "Lunes a Viernes", horario: "9:00 — 19:00" },
+              { dias: "Sábados",         horario: "9:00 — 14:00" },
+              { dias: "Domingos",        horario: "Cerrado"       },
+            ].map(({ dias, horario }) => (
+              <tr>
+                <td class="py-3 font-medium text-ink">{dias}</td>
+                <td class="py-3 text-right text-ink-soft">{horario}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="mt-5 text-xs text-ink-soft leading-relaxed">
+          * Los pedidos especiales requieren al menos 72 hs de anticipación.
+        </p>
+      </div>
+
+      <!-- Columna 2: Dónde estamos -->
+      <div class="bg-white rounded-3xl p-7 md:p-8 shadow-sm flex flex-col">
+        <div
+          class="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center mb-5 shrink-0"
+          aria-hidden="true"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-6 h-6 text-ink"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-ink mb-5">Dónde Estamos</h3>
+        <!-- TODO: Actualizar con la dirección, zona de reparto y demás datos reales -->
+        <address class="not-italic space-y-5 text-sm">
+          <div>
+            <p class="font-semibold text-ink mb-1">Dirección del local</p>
+            <p class="text-ink-soft leading-relaxed">
+              [Tu dirección completa]<br>
+              [Barrio], [Ciudad], [Provincia]
+            </p>
+          </div>
+          <div>
+            <p class="font-semibold text-ink mb-1">Zona de entrega a domicilio</p>
+            <p class="text-ink-soft leading-relaxed">
+              [Barrios o zonas que cubrís]. Consultá disponibilidad para otras zonas.
+            </p>
+          </div>
+          <div>
+            <p class="font-semibold text-ink mb-1">Estacionamiento</p>
+            <p class="text-ink-soft">Estacionamiento disponible en la vereda y a media cuadra.</p>
+          </div>
+        </address>
+      </div>
+
+      <!-- Columna 3: Cómo hacer un pedido -->
+      <div class="bg-white rounded-3xl p-7 md:p-8 shadow-sm flex flex-col">
+        <div
+          class="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center mb-5 shrink-0"
+          aria-hidden="true"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-6 h-6 text-ink"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-ink mb-5">Cómo Pedimos</h3>
+        <ol class="space-y-4 text-sm" aria-label="Pasos para hacer un pedido">
+          {[
+            "Mandanos un WhatsApp o visitanos en el local.",
+            "Describí qué necesitás: tipo, cantidad y fecha.",
+            "Te damos el presupuesto y confirmamos disponibilidad.",
+            "¡Listo! Coordinamos el retiro o el envío.",
+          ].map((paso, i) => (
+            <li class="flex gap-3 items-start">
+              <span
+                class="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-xs font-bold text-ink flex items-center justify-center mt-0.5"
+                aria-label={`Paso ${i + 1}`}
+              >
+                {i + 1}
+              </span>
+              <p class="text-ink-soft leading-relaxed">{paso}</p>
+            </li>
+          ))}
+        </ol>
+        <a
+          href="#pedidos"
+          class="mt-auto pt-6 inline-flex items-center text-sm font-medium text-accent hover:text-ink transition-colors duration-200 group"
+        >
+          Ver pedidos personalizados
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="ml-1.5 w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>

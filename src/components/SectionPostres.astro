@@ -1,0 +1,136 @@
+---
+// SectionPostres.astro
+// Grid de postres individuales: 2 cols mobile → 3 tablet → 4 desktop
+// TODO: Migrar este array a Astro Content Collections o CMS cuando escale el negocio
+
+const productos = [
+  {
+    nombre: "Alfajores de Maicena",
+    descripcion: "Rellenos de dulce de leche artesanal, bañados en chocolate blanco.",
+    precio: "$850 x 6",
+    // TODO: Reemplazar con imagen real (recomendado: 300x400px, WebP)
+    imagen: "https://placehold.co/300x400/F9C4D2/4A4A4A?text=Alfajores",
+    alt: "Alfajores de maicena rellenos de dulce de leche y bañados en chocolate",
+  },
+  {
+    nombre: "Macarons Franceses",
+    descripcion: "Sabores de temporada: frambuesa, vainilla y pistacio. Crocantes por fuera, cremosos por dentro.",
+    precio: "$620 x 6",
+    // TODO: Reemplazar con imagen real (recomendado: 300x400px, WebP)
+    imagen: "https://placehold.co/300x400/FDEEF3/4A4A4A?text=Macarons",
+    alt: "Macarons coloridos de frambuesa, vainilla y pistacio apilados",
+  },
+  {
+    nombre: "Muffins de Arándanos",
+    descripcion: "Esponjosos y húmedos, con arándanos frescos y glaseado de limón.",
+    precio: "$420 c/u",
+    // TODO: Reemplazar con imagen real (recomendado: 300x400px, WebP)
+    imagen: "https://placehold.co/300x400/E8A0B4/FFFFFF?text=Muffins",
+    alt: "Muffin de arándanos con glaseado de limón y arándanos frescos encima",
+  },
+  {
+    nombre: "Cheesecake de Frutos Rojos",
+    descripcion: "Base de galletitas, relleno cremoso y coulis de frutos rojos casero.",
+    precio: "$1.200 porción",
+    // TODO: Reemplazar con imagen real (recomendado: 300x400px, WebP)
+    imagen: "https://placehold.co/300x400/FFF7F9/4A4A4A?text=Cheesecake",
+    alt: "Porción de cheesecake cremosa con coulis de frutos rojos",
+  },
+  {
+    nombre: "Brownie Fondant",
+    descripcion: "Chocolate oscuro con nueces, centro fundido y helado de vainilla.",
+    precio: "$550 c/u",
+    // TODO: Reemplazar con imagen real (recomendado: 300x400px, WebP)
+    imagen: "https://placehold.co/300x400/F9C4D2/4A4A4A?text=Brownie",
+    alt: "Brownie fondant de chocolate negro con helado de vainilla",
+  },
+  {
+    nombre: "Croissant de Manteca",
+    descripcion: "Masa hojaldrada artesanal, elaborada en 3 días. Dorado perfecto.",
+    precio: "$380 c/u",
+    // TODO: Reemplazar con imagen real (recomendado: 300x400px, WebP)
+    imagen: "https://placehold.co/300x400/FDEEF3/4A4A4A?text=Croissant",
+    alt: "Croissant de manteca recién horneado, dorado y hojaldrado",
+  },
+  {
+    nombre: "Tiramisú Clásico",
+    descripcion: "Savoiardi embebidos en café, mascarpone y cacao amargo. Receta italiana.",
+    precio: "$980 porción",
+    // TODO: Reemplazar con imagen real (recomendado: 300x400px, WebP)
+    imagen: "https://placehold.co/300x400/E8A0B4/FFFFFF?text=Tiramisu",
+    alt: "Porción de tiramisú clásico con cacao espolvoreado",
+  },
+  {
+    nombre: "Tarta de Limón Merengada",
+    descripcion: "Base de masa sablée, crema de limón casera y merengue italiano tostado.",
+    precio: "$1.100 porción",
+    // TODO: Reemplazar con imagen real (recomendado: 300x400px, WebP)
+    imagen: "https://placehold.co/300x400/FFF7F9/4A4A4A?text=Tarta+Limón",
+    alt: "Porción de tarta de limón con merengue italiano tostado",
+  },
+];
+---
+
+<section id="postres" class="py-16 md:py-24 bg-surface">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <!-- Encabezado de sección -->
+    <div class="mb-12 md:mb-16 text-center">
+      <p class="font-script text-xl md:text-2xl text-accent mb-2">Nuestros</p>
+      <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-ink mb-4">
+        Postres Artesanales
+      </h2>
+      <p class="font-sans text-base md:text-lg text-ink-soft max-w-xl mx-auto leading-relaxed">
+        Elaborados con ingredientes frescos y mucho cariño. Cada pieza es única.
+      </p>
+      <div class="mt-6 mx-auto w-16 h-0.5 bg-primary rounded-full"></div>
+    </div>
+
+    <!-- Grid de productos -->
+    <ul
+      class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"
+      role="list"
+      aria-label="Lista de postres"
+    >
+      {productos.map((producto) => (
+        <li>
+          <article class="group rounded-2xl bg-white shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden hover:-translate-y-1.5">
+
+            <!-- Imagen del producto -->
+            <div class="relative overflow-hidden" style="aspect-ratio: 3/4;">
+              <!-- TODO: Cuando tengas imágenes reales, reemplazar <img> por el componente
+                   <Image> de astro:assets. Ejemplo:
+                   import { Image } from 'astro:assets';
+                   import productoImg from '../assets/images/alfajores.webp';
+                   <Image src={productoImg} alt={producto.alt} class="w-full h-full object-cover" widths={[300, 600]} /> -->
+              <img
+                src={producto.imagen}
+                alt={producto.alt}
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
+                width="300"
+                height="400"
+              />
+            </div>
+
+            <!-- Info del producto -->
+            <div class="p-4">
+              <h3 class="font-serif text-sm md:text-base font-semibold text-ink line-clamp-1 mb-1">
+                {producto.nombre}
+              </h3>
+              <p class="font-sans text-xs md:text-sm text-ink-soft line-clamp-2 mb-3 leading-relaxed">
+                {producto.descripcion}
+              </p>
+              <p class="font-sans text-sm font-semibold text-accent">
+                {producto.precio}
+              </p>
+            </div>
+
+          </article>
+        </li>
+      ))}
+    </ul>
+
+  </div>
+</section>

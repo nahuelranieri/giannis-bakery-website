@@ -1,0 +1,112 @@
+---
+// SectionTortas.astro
+// Cards horizontales en desktop, alternas izquierda/derecha
+// TODO: Migrar a Astro Content Collections o CMS cuando escale el negocio
+
+const tortas = [
+  {
+    nombre: "Torta de Cumpleaños Personalizada",
+    descripcion:
+      "Diseñada especialmente para vos. Elegí el sabor del bizcochuelo (vainilla, chocolate, limón, red velvet), el relleno (dulce de leche, crema pastelera, frutos rojos) y la decoración. Disponible en 20 y 26 cm. Para más de 10 personas.",
+    precio: "Desde $8.500",
+    // TODO: Reemplazar con imagen real (recomendado: 800x500px, WebP)
+    imagen: "https://placehold.co/800x500/F9C4D2/4A4A4A?text=Torta+Cumpleaños",
+    alt: "Torta de cumpleaños decorada con flores de crema y velas",
+  },
+  {
+    nombre: "Torta de Boda",
+    descripcion:
+      "Tortas de 2 y 3 pisos, elegantes y románticas. Diseñadas para hacer tu día aún más especial. Se trabaja el diseño con anticipación para capturar exactamente la visión de los novios. Consultar con al menos 30 días de anticipación.",
+    precio: "Desde $22.000",
+    // TODO: Reemplazar con imagen real (recomendado: 800x500px, WebP)
+    imagen: "https://placehold.co/800x500/FDEEF3/4A4A4A?text=Torta+de+Boda",
+    alt: "Torta de boda de tres pisos con decoración floral en blanco y rosa",
+  },
+  {
+    nombre: "Torta Infantil Temática",
+    descripcion:
+      "Colores vibrantes, personajes favoritos y mucha alegría. Ideal para cumpleaños de 1 a 12 años. Podemos replicar cualquier personaje animado, superhéroe o tema que elija el festejado. Incluye figura 3D o toppers personalizados.",
+    precio: "Desde $9.500",
+    // TODO: Reemplazar con imagen real (recomendado: 800x500px, WebP)
+    imagen: "https://placehold.co/800x500/E8A0B4/FFFFFF?text=Torta+Infantil",
+    alt: "Torta infantil temática colorida con personaje animado en fondant",
+  },
+  {
+    nombre: "Torta Especial de Temporada",
+    descripcion:
+      "Recetas exclusivas según la estación del año: frutos rojos frescos en primavera-verano, especias y marrón glacé en otoño-invierno. Disponibilidad limitada. Consultá qué hay esta semana.",
+    precio: "Desde $7.200",
+    // TODO: Reemplazar con imagen real (recomendado: 800x500px, WebP)
+    imagen: "https://placehold.co/800x500/FFF7F9/4A4A4A?text=Torta+Temporada",
+    alt: "Torta especial de temporada con frutas frescas y decoración natural",
+  },
+];
+---
+
+<section id="tortas" class="py-16 md:py-24 bg-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <!-- Encabezado de sección -->
+    <div class="mb-12 md:mb-16 text-center">
+      <p class="font-script text-xl md:text-2xl text-accent mb-2">Para cada ocasión</p>
+      <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-ink mb-4">
+        Tortas de Autor
+      </h2>
+      <p class="font-sans text-base md:text-lg text-ink-soft max-w-xl mx-auto leading-relaxed">
+        Cada torta es una obra de arte comestible, diseñada a medida para tu momento especial.
+      </p>
+      <div class="mt-6 mx-auto w-16 h-0.5 bg-accent rounded-full"></div>
+    </div>
+
+    <!-- Lista de tortas -->
+    <ul class="flex flex-col gap-8 md:gap-10" role="list" aria-label="Lista de tortas">
+      {tortas.map((torta, i) => (
+        <li>
+          <article
+            class={`group flex flex-col md:flex-row ${i % 2 !== 0 ? 'md:flex-row-reverse' : ''} gap-0 bg-surface rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300`}
+          >
+            <!-- Imagen -->
+            <div class="md:w-1/2 overflow-hidden">
+              <div class="aspect-video md:aspect-auto md:h-full overflow-hidden">
+                <!-- TODO: Cuando tengas imagen real, reemplazar con componente <Image> de astro:assets
+                     Tamaño recomendado: 800x500px, WebP -->
+                <img
+                  src={torta.imagen}
+                  alt={torta.alt}
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                  decoding="async"
+                  width="800"
+                  height="500"
+                />
+              </div>
+            </div>
+
+            <!-- Contenido de texto -->
+            <div class="md:w-1/2 flex flex-col justify-center p-7 md:p-10 lg:p-14">
+              <h3 class="font-serif text-2xl md:text-3xl font-bold text-ink mb-4 leading-snug">
+                {torta.nombre}
+              </h3>
+              <p class="font-sans text-base text-ink-soft leading-relaxed mb-7">
+                {torta.descripcion}
+              </p>
+              <div class="flex items-center justify-between flex-wrap gap-4">
+                <p class="font-sans text-lg font-semibold text-accent">
+                  {torta.precio}
+                </p>
+                <a
+                  href="#pedidos"
+                  class="rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-ink hover:bg-accent hover:text-white transition-colors duration-200"
+                >
+                  Pedir esta torta
+                </a>
+              </div>
+            </div>
+
+          </article>
+        </li>
+      ))}
+    </ul>
+
+  </div>
+</section>

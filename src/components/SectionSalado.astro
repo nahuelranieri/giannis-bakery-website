@@ -1,0 +1,113 @@
+---
+// SectionSalado.astro
+// Grid de productos salados: 2 cols mobile → 3 cols desktop
+// TODO: Migrar a Astro Content Collections o CMS cuando escale el negocio
+
+const salados = [
+  {
+    nombre: "Medialunas de Manteca",
+    precio: "$280 x 6",
+    emoji: "🥐",
+  },
+  {
+    nombre: "Empanadas Criollas",
+    precio: "$350 c/u",
+    emoji: "🫓",
+  },
+  {
+    nombre: "Tarta de Verduras",
+    precio: "$2.800 entera",
+    emoji: "🥧",
+  },
+  {
+    nombre: "Sandwiches de Miga",
+    precio: "$650 x 6",
+    emoji: "🥪",
+  },
+  {
+    nombre: "Mini Quiches",
+    precio: "$420 x 4",
+    emoji: "🥗",
+  },
+  {
+    nombre: "Pan Artesanal",
+    precio: "$1.100 x unidad",
+    emoji: "🍞",
+  },
+  {
+    nombre: "Focaccia con Romero",
+    precio: "$1.400 entera",
+    emoji: "🫓",
+  },
+  {
+    nombre: "Palitos de Queso",
+    precio: "$580 x 12",
+    emoji: "🧀",
+  },
+];
+---
+
+<section id="salado" class="py-16 md:py-24 bg-secondary">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <!-- Encabezado de sección -->
+    <div class="mb-12 md:mb-16 text-center">
+      <p class="font-script text-xl md:text-2xl text-accent mb-2">También tenemos</p>
+      <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-ink mb-4">
+        Salados Artesanales
+      </h2>
+      <p class="font-sans text-base md:text-lg text-ink-soft max-w-xl mx-auto leading-relaxed">
+        Para los que prefieren el lado salado. Todo recién hecho, todo con los mismos ingredientes de calidad.
+      </p>
+      <div class="mt-6 mx-auto w-16 h-0.5 bg-primary rounded-full"></div>
+    </div>
+
+    <!-- Grid de salados -->
+    <ul
+      class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5"
+      role="list"
+      aria-label="Lista de productos salados"
+    >
+      {salados.map((item) => (
+        <li>
+          <div class="group bg-white rounded-2xl p-5 flex items-center gap-4 shadow-sm border border-transparent hover:border-accent/40 hover:shadow-md transition-all duration-200">
+            <span class="text-2xl shrink-0" aria-hidden="true">{item.emoji}</span>
+            <div class="min-w-0">
+              <h3 class="font-serif text-sm md:text-base font-semibold text-ink leading-snug mb-1 truncate">
+                {item.nombre}
+              </h3>
+              <p class="font-sans text-xs md:text-sm font-medium text-accent">
+                {item.precio}
+              </p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <!-- CTA para eventos y catering -->
+    <div class="mt-12 text-center">
+      <p class="font-sans text-sm md:text-base text-ink-soft mb-5">
+        ¿Armás una reunión, cumpleaños o evento de empresa?
+      </p>
+      <a
+        href="#pedidos"
+        class="inline-flex items-center gap-2 rounded-full bg-ink px-8 py-3.5 text-sm font-medium text-white hover:bg-accent transition-colors duration-200"
+      >
+        Consultar combos y catering
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="w-4 h-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+
+  </div>
+</section>
