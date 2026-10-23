@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# graphify generated graph
+/graphify-out/
+
+# impeccable live-preview state (token, PIDs, rutas absolutas)
+.impeccable/live/
